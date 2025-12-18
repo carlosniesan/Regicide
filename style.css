@@ -1,0 +1,1081 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Zona del Enemigo */
+.enemy-zone {
+    background: rgba(139, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 100, 100, 0.3);
+    animation: zoneAppear 0.5s ease-out;
+}
+
+@keyframes zoneAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.enemy-zone h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ffaaaa;
+}
+
+.enemy-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.castle-deck,
+.current-enemy,
+.discard-pile-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.discard-pile-area,
+.castle-deck {
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+#discard-pile {
+    cursor: pointer;
+}
+
+#discard-pile:hover .card {
+    transform: scale(1.05);
+}
+
+.current-enemy {
+    flex: 1 1 auto;
+}
+
+.castle-deck h3,
+.current-enemy h3,
+.discard-pile-area h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+/* Zona del Jugador */
+.player-zone {
+    background: rgba(0, 100, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(100, 255, 100, 0.3);
+    animation: zoneAppear 0.5s ease-out 0.2s both;
+}
+
+.player-zone h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #aaffaa;
+}
+
+.player-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.jokers-area,
+.hand-area,
+.tavern-deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centrar contenidos igual que castle-deck */
+    gap: 10px;
+}
+
+.jokers-area {
+    flex: 0 0 auto;
+    align-items: flex-start; /* colocar contenido a la izquierda para que el display quede bajo los comodines */
+}
+
+.hand-area {
+    flex: 1 1 auto;
+    min-width: 300px;
+}
+
+.hand-controls {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.hand-controls .player-stats {
+    margin: 0; /* ya no necesitamos margin-top grande */
+}
+
+/* Centrar el botón de jugar dentro de hand-area y mantener defensa a la izquierda */
+.hand-controls {
+    position: relative;
+    min-height: 48px;
+}
+
+.hand-controls .player-stats {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hand-controls #play-card {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%, -50%);
+}
+
+.hand-controls #play-card, .hand-controls .player-stats {
+    z-index: 2;
+}
+
+.tavern-deck {
+    flex: 0 0 auto;
+}
+
+.jokers-area h3,
+.hand-area h3,
+.tavern-deck h3 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+/* Posicionar el display de defensa debajo de los comodines y aproximarlo al nivel del botón Jugar */
+.jokers-area .player-stats {
+    margin-top: 110px; /* puede ajustarse según preferencia */
+}
+
+.defense-stat {
+    background: rgba(255,255,255,0.95);
+    color: #111;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.deck-pile {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);   
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.deck-pile::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+}
+
+.deck-pile::after {
+    /* content: '🂠'; */
+    color: white;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.deck-pile.clickable {
+    cursor: pointer;
+}
+
+.deck-pile.clickable:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.deck-pile:hover {
+    transform: scale(1.05);
+}
+
+.deck-pile.empty {
+    background: rgba(100, 100, 100, 0.3);
+    cursor: default;
+}
+
+.deck-pile.empty:hover {
+    transform: none;
+}
+
+.deck-pile.empty::after {
+    content: '';
+}
+
+.deck-count {
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.card-area {
+    min-height: 150px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 78px;
+    height: 120px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    transition: transform 0.16s, box-shadow 0.16s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #333;
+    font-weight: 700;
+    font-size: 0.95em;
+    padding: 4px 4px;
+    animation: cardAppear 0.26s ease-out;
+    overflow: hidden;
+}
+.card-big-value {
+    font-size: 2.5em;
+    font-weight: 800;
+    line-height: 1.02;
+    text-align: center;
+    margin-top: 0px;
+    letter-spacing: 0.01em;
+}
+
+.card-big-suit {
+    font-size: 2.5em;
+    line-height: 1.02;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.card-stats-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 8px;
+    font-size: 1.15em;
+}
+
+.card-stat-life {
+    color: #d32f2f;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 2px;
+    text-shadow: 0 1px 0 #fff, 0 0 2px #d32f2f44;
+}
+.card-stat-attack {
+    color: #333;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-shadow: 0 1px 0 #fff, 0 0 2px #3332;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes cardPlay {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+    }
+    100% {
+        transform: translateY(-100px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card.selected {
+    transform: translateY(-15px);
+    border: 3px solid gold;
+    box-shadow: 0 8px 16px rgba(255, 215, 0, 0.6);
+}
+
+.card.playing {
+    animation: cardPlay 0.5s ease-out forwards;
+}
+
+.card-stats {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    font-size: 0.7em;
+    display: flex;
+    justify-content: space-around;
+    color: #333;
+    font-weight: bold;
+}
+    
+.card.red{
+    color: #d32f2f;
+}
+
+/* Placeholder style for empty joker slots so area stays constant */
+.card.empty {
+    opacity: 0.36;
+    border: 2px dashed rgba(0,0,0,0.08);
+    background: linear-gradient(180deg, #fafafa, #f0f0f0);
+}
+.card.placeholder.empty {
+    /* Mantiene el tamaño pero es visualmente invisible y no interactiva */
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+.card.placeholder.empty .card-big-value,
+.card.placeholder.empty .card-big-suit {
+    display: none !important;
+}
+.card.empty .card-big-value,
+.card.empty .card-big-suit {
+    color: rgba(0,0,0,0.18);
+}
+
+.card.black {
+    color: #333;
+}
+
+.card.joker {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #333;
+    font-weight: bold;
+}
+
+/* Estilos específicos para la carta enemiga (más grande, estadísticas visibles) */
+.current-enemy .card,
+.card.enemy-card {
+    width: 150px;
+    height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.38);
+}
+
+.current-enemy .card .card-big-value,
+.card.enemy-card .card-big-value {
+    font-size: 3em;
+    font-weight: 800;    
+    margin-top: -50px;
+}
+
+.current-enemy .card .card-big-suit,
+.card.enemy-card .card-big-suit {
+    font-size: 3em;
+    margin-bottom: 6px;
+}
+
+.current-enemy .card .card-stats-large,
+.card.enemy-card .card-stats-large {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255,255,255,0.94);
+    padding: 5px 8px;
+    border-radius: 6px;
+    align-items: center;
+    font-size: 1.0em;
+    color: #222;
+}
+
+.current-enemy .card .card-stat-life,
+.card.enemy-card .card-stat-life {
+    color: #b71c1c;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+.current-enemy .card .card-stat-attack,
+.card.enemy-card .card-stat-attack {
+    color: #212121;
+    font-weight: 700;
+}
+
+/* Asegurar que el contenedor del enemigo centre su carta */
+.current-enemy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ajustes específicos para comodines: valor más pequeño, palo más grande */
+.card.joker .card-big-value {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.card.joker .card-big-suit {
+    font-size: 5em;
+    line-height: 0.95;
+    margin-bottom: 0px;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-play {
+    margin-top: 15px;
+}
+
+/* Fix play button stretching and change color */
+#play-card, .btn-play {
+    align-self: center !important;
+    display: inline-block;
+    width: auto !important;
+    min-width: 140px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+#play-card:disabled {
+    opacity: 0.6;
+}
+
+.player-stats {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.defense-stat {
+    background: rgba(100, 150, 255, 0.3);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #aaddff;
+    border: 2px solid rgba(100, 150, 255, 0.5);
+    display: inline-block;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .card {
+        width: 60px;
+        height: 90px;
+        font-size: 1em;
+    }
+    
+    .player-content,
+    .enemy-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hand-area {
+        min-width: 200px;
+    }
+}
+
+.message-area {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: messageSlide 0.4s ease-out;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-area p {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 0;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Victory modal enhancements */
+.victory-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 20%, rgba(255,215,0,0.12), transparent 20%), rgba(0,0,0,0.55);
+    z-index: 10000;
+    backdrop-filter: blur(6px);
+}
+.victory-box {
+    width: min(92%, 560px);
+    padding: 22px 22px 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #2b2540 0%, #362b6b 60%);
+    box-shadow: 0 30px 70px rgba(17,12,34,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    color: #fff;
+    transform: translateY(-6px);
+    animation: victory-pop .42s cubic-bezier(.2,.9,.3,1);
+}
+.victory-crown {
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.victory-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+.victory-text {
+    font-size: 15px;
+    margin: 12px 0 6px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+}
+.victory-icons {
+    font-size: 26px;
+    margin-top: 8px;
+    opacity: 0.95;
+    color: rgba(255,255,255,0.95);
+}
+.victory-type {
+    display: inline-block;
+    background: linear-gradient(90deg,#f5c542,#ff8c00);
+    color: #2a1a00;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 26px rgba(255,160,0,0.18);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.victory-type.gold {
+    background: linear-gradient(90deg,#ffd84d,#ffb400);
+    color: #3a2200;
+    box-shadow: 0 12px 32px rgba(255,184,0,0.22);
+}
+.victory-type.silver {
+    background: linear-gradient(90deg,#e6eef6,#c8d4df);
+    color: #1f2b36;
+    box-shadow: 0 12px 32px rgba(180,190,200,0.12);
+}
+.victory-type.bronze {
+    background: linear-gradient(90deg,#d6a26b,#b76a2e);
+    color: #2b1608;
+    box-shadow: 0 12px 32px rgba(183,106,46,0.12);
+}
+.modal-footer { display:flex; justify-content:center; gap:10px; margin-top:12px; }
+.modal-footer .btn { padding: 8px 14px; border-radius: 10px; border: none; cursor: pointer; }
+.btn-reset { background: linear-gradient(180deg,#f5f5f7,#e9e9ee); color: #222; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+
+@keyframes victory-pop {
+    0% { transform: translateY(6px) scale(0.98); opacity: 0 }
+    60% { transform: translateY(-8px) scale(1.02); opacity: 1 }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Precision effect styles */
+.precision-card-clone { text-align:center; }
+.precision-badge {
+    background: linear-gradient(90deg,#ffd56b,#ff8f3b);
+    color: #3a1f00;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 900;
+    box-shadow: 0 12px 28px rgba(255,140,0,0.18);
+    font-size: 14px;
+}
+.flash-highlight {
+    box-shadow: 0 8px 30px rgba(255,200,80,0.85) !important;
+    transform: translateY(-2px);
+    transition: box-shadow .32s, transform .32s;
+}
+
+/* Small styling for the castle deck area to make spawn animation visible */
+#castle-deck .deck-pile { box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(30,60,114,0.98) 0%, rgba(42,82,152,0.98) 100%);
+    padding: 28px;
+    border-radius: 14px;
+    text-align: left;
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    max-width: 420px;
+}
+
+.modal-content h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.modal-wide {
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Info modal specific styles */
+#info-modal .modal-content {
+    max-width: 760px;
+    width: 92%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: linear-gradient(180deg,#0f1724 0%, #13283f 100%);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+#info-modal .info-body {
+    color: #e6f0ff;
+    font-size: 1.05em;
+    line-height: 1.5;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+#info-modal .info-body::-webkit-scrollbar { width: 10px; }
+#info-modal .info-body::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 6px; }
+#info-modal .info-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 6px; }
+
+#info-modal .info-body p { margin-bottom: 12px; }
+
+#info-modal .info-body ul { margin-left: 18px; margin-bottom: 12px; }
+
+#info-modal .info-body li {
+    margin-bottom: 8px;
+}
+
+.suit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 8px 0 16px 0;
+}
+
+.suit-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    padding: 10px 12px;
+    border-radius: 10px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.suit-badge {
+    width:48px;
+    height:48px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4em;
+    font-weight:900;
+}
+.suit-hearts { background: rgba(220,20,60,0.14); color:#ffccd1; }
+.suit-diamonds { background: rgba(191,173,78,0.12); color:#fff2c7; }
+.suit-clubs { background: rgba(34,139,34,0.12); color:#c6ffd3; }
+.suit-spades { background: rgba(6,102,204,0.10); color:#cfe6ff; }
+
+.info-columns {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.info-columns .col { flex:1 1 280px; }
+
+#info-modal .modal-content .btn { margin-top: 12px; float: right; }
+
+/* Improve close button visibility */
+#close-info, #close-discard { }
+
+/* Controls top (info / theme / volume) */
+.controls-top {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    margin-top: 8px;
+}
+
+.icon-btn {
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.04);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:1.1em;
+    transition: all 0.18s ease;
+}
+.icon-btn .icon { font-size:1.1em; display:block; }
+.icon-btn:hover { transform: translateY(-3px) scale(1.04); }
+.icon-btn:active { transform: translateY(0) scale(0.98); }
+.icon-btn.muted { opacity:0.5; }
+
+/* stronger visual for icon buttons */
+.icon-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Modal appearance animations */
+@keyframes modalIn {
+    from { transform: translateY(12px) scale(0.98); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+@keyframes modalShake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+    100% { transform: translateX(0); }
+}
+
+.modal.show .modal-content { animation: modalIn 260ms ease-out both; }
+.modal-content.victory { animation: modalPop 420ms cubic-bezier(.2,.9,.3,1); }
+.modal-content.defeat { animation: modalShake 480ms ease; }
+
+/* Tweak victory icons */
+.modal-content.victory .victory-icons { font-size: 2.0em; letter-spacing: 6px; }
+.modal-content.victory .victory-text { font-weight: 800; font-size: 1.2em; }
+
+/* Hover glow for footer positive button */
+.btn-check:hover { box-shadow: 0 8px 24px rgba(16,185,129,0.24); transform: translateY(-3px); }
+.btn-reset:hover { box-shadow: 0 8px 24px rgba(251,113,133,0.22); transform: translateY(-3px); }
+
+
+.discard-list {
+    max-height: 400px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.discard-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.discard-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.discard-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.discard-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.discard-list .card {
+    cursor: default;
+}
+
+.discard-list .card:hover {
+    transform: scale(1.05);
+}
+
+/* Modal header/body/footer styles to match Queens aesthetic */
+.modal-content .modal-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom: 12px;
+}
+.modal-content .modal-header h2 {
+    margin:0;
+    color: var(--text-primary, #fff);
+}
+.modal-content .modal-body {
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 18px;
+}
+.modal-content .modal-footer {
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+/* Victory modal specific - darker, more atmospheric */
+.modal-content.victory {
+    background: linear-gradient(180deg,#32234a 0%, #241738 65%);
+    color: #fff;
+    max-width: 720px;
+    width: 90%;
+    border-radius: 12px;
+    padding: 20px 26px;
+    box-shadow: 0 30px 90px rgba(10,6,20,0.7);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.modal-content.victory .modal-header h2 {
+    color: #ffdca8;
+}
+.modal-content.victory .modal-body { color: rgba(255,255,255,0.92); }
+.modal-content.victory .victory-icons { font-size:1.6em; margin-top:6px; color: #ffeaa7; }
+
+/* Defeat modal - improved */
+.modal-content.defeat {
+    background: linear-gradient(180deg,#6b0f0f 0%, #a41616 60%);
+    color: #fff;
+    max-width: 520px;
+    width: 92%;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+    border: 1px solid rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+.modal-content.defeat .modal-header { display:flex; align-items:center; justify-content:center; gap:12px; }
+.modal-content.defeat .modal-header h2 { color: #ffecec; font-size: 1.6em; margin:0; }
+.defeat-icon {
+    font-size: 48px;
+    width: 64px;
+    height: 64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.12);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35) inset;
+}
+.modal-content.defeat .modal-body p { font-size: 1.15em; margin-top: 10px; color: rgba(255,240,240,0.95); }
+
+/* Defeat footer buttons */
+.modal-content.defeat .modal-footer { justify-content:center; gap:12px; }
+.modal-content.defeat .btn-check { background: linear-gradient(135deg,#ff6b6b,#ff3b3b); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight:800; }
+.modal-content.defeat .btn-reset { background: linear-gradient(135deg,#ffffff22,#ffffff11); color:#fff; border: 1px solid rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 10px; }
+
+.modal-content.defeat .btn-check:hover { box-shadow: 0 10px 30px rgba(255,90,90,0.28); transform: translateY(-3px); }
+.modal-content.defeat .btn-reset:hover { transform: translateY(-2px); }
+
+/* Close button (×) style used in info modal */
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.6em;
+    color: rgba(255,255,255,0.9);
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius:8px;
+}
+.modal-content .close-btn { color: #111; }
+
+/* Improve visibility for info modal close button */
+#info-modal .close-btn {
+    background: rgba(255,255,255,0.03);
+    color: #e6f0ff;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+#info-modal .close-btn:hover { background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+#info-modal .modal-content h2 { color: #ffdca8; }
+
+/* Footer button variants */
+.btn-check {
+    background: linear-gradient(135deg,#6ee7b7,#10b981);
+    color: #042; border: none; padding:10px 14px; border-radius:8px; font-weight:700;
+}
+.btn-reset {
+    background: linear-gradient(135deg,#f97373,#fb7185);
+    color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700;
+}

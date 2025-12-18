@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Cartas - Regicide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤴🏻🗡️ Regicide 🤴🏻🗡️</h1>
+            <div class="controls-top">
+                <button id="info-btn" class="icon-btn" title="Información"><span class="icon">ℹ️</span></button>
+                <!-- <button id="theme-btn" class="icon-btn" title="Cambiar tema"><span class="icon">🌓</span></button> -->
+                <button id="volume-btn" class="icon-btn" title="Sonido"><span class="icon">🔊</span></button>
+            </div>
+        </header>
+        
+        <main>
+            <!-- Zona del Enemigo -->
+            <div class="enemy-zone">
+                <h2>Zona del Enemigo</h2>
+                <div class="enemy-content">
+                    <div class="discard-pile-area">
+                        <h3>Descartes</h3>
+                        <div id="discard-pile" class="deck-pile clickable"></div>
+                        <p class="deck-count">Cartas: <span id="discard-count">0</span></p>
+                    </div>
+                    <div class="current-enemy">
+                        <h3>Enemigo Actual</h3>
+                        <div id="current-enemy" class="card-area"></div>
+                    </div>
+                    <div class="castle-deck">
+                        <h3>Mazo de Castillo</h3>
+                        <div id="castle-deck" class="deck-pile"></div>
+                        <p class="deck-count">Cartas: <span id="castle-count">12</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Zona del Jugador -->
+            <div class="player-zone">
+                <h2>Zona del Jugador</h2>
+                <div class="player-content">
+                    <div class="jokers-area">
+                        <h3>Comodines</h3>
+                        <div id="jokers" class="card-area"></div>
+                        <div style="margin-top:8px;">
+                            <button id="play-joker-btn" class="btn">Jugar Comodín</button>
+                        </div>
+                    </div>
+                    
+                    <div class="hand-area">
+                        <h3>Tu Mano (máx. 8)</h3>
+                        <div id="player-hand" class="card-area"></div>
+                        <div class="hand-controls">
+                            <div class="player-stats">
+                                <span id="defense-display" class="defense-stat" style="display: none;">🛡️ Defensa: <span id="defense-value">0</span></span>
+                            </div>
+                            <button id="play-card" class="btn btn-play" disabled>Jugar Carta</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tavern-deck">
+                        <h3>Mazo de Taberna</h3>
+                        <div id="tavern-deck" class="deck-pile"></div>
+                        <p class="deck-count">Cartas: <span id="tavern-count">40</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="message-area">
+            <p id="game-message">Preparando partida...</p>
+        </div>
+    </div>
+    
+    <!-- Modal de Game Over -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content defeat">
+            <div class="modal-header">
+                <h2>💀 ¡Has sido derrotado! 💀</h2>
+            </div>
+            <div class="modal-body">
+                <p id="defeat-message">No pudiste defenderte del ataque enemigo</p>
+            </div>
+            <div class="modal-footer">
+                <button id="retry-game" class="btn btn-check">Reintentar</button>                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Descartes -->
+    <div id="discard-modal" class="modal">
+        <div class="modal-content modal-wide">
+            <h2>Cartas Descartadas</h2>
+            <div id="discard-list" class="discard-list"></div>
+            <button id="close-discard" class="btn">Cerrar</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Info -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content modal-wide">
+            <div class="modal-header">
+                <h2>Reglas del Juego</h2>
+                <button id="close-info-top" class="close-btn" aria-label="Cerrar">✕</button>
+            </div>
+                <div class="info-body">
+                    <p><strong>🏰 El mazo de castillo</strong> se compone de J, Q y K.</p>
+                    <p><strong>🍺 El mazo de taberna</strong> se compone de 1 2 3 4 5 6 7 8 9 10.</p>
+                    <p><strong>🤚🏻 Tu mano</strong> tiene un máximo de 8 cartas y cuentas con 2 comodines 🃏.</p>
+
+                    <p><strong>Condiciones básicas:</strong></p>
+                    <ul>
+                        <li>☠️ Si te quedas sin cartas y sin comodines pierdes la partida.</li>
+                        <li>🏆 Si derrotas a todos los enemigos del castillo ganas la partida. </li>
+                    </ul>
+
+                    <p>Cada carta tiene un palo con un efecto especial. Los efectos aplican según el valor de la carta:</p>
+
+                    <div class="suit-grid">
+                        <div class="suit-card">
+                            <div class="suit-badge suit-hearts">♥</div>
+                            <div>
+                                <strong>Corazones</strong>
+                                <div>Recuperación: mueve cartas desde el descarte al mazo de taberna.</div>
+                            </div>
+                        </div>
+
+                        <div class="suit-card">
+                            <div class="suit-badge suit-clubs">♣</div>
+                            <div>
+                                <strong>Tréboles</strong>
+                                <div>Daño doble: infligen daño doble.</div>
+                            </div>
+                        </div>
+
+                        <div class="suit-card">
+                            <div class="suit-badge suit-spades">♠</div>
+                            <div>
+                                <strong>Picas</strong>
+                                <div>Control: reducen el ataque del enemigo.</div>
+                            </div>
+                        </div>
+
+                        <div class="suit-card">
+                            <div class="suit-badge suit-diamonds">♦</div>
+                            <div>
+                                <strong>Diamantes</strong>
+                                <div>Robo: robas del mazo de taberna.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>Los enemigos son inmunes a los efectos de su mismo palo pero agregar un comodín a la jugada anula esa inmunidad.</p>
+
+                    <p><strong>Comodines 🃏:</strong></p>
+                    <ul>
+                        <li>Si juegas un comodín junto a otra carta, el comodín elimina la inmunidad del enemigo y la carta principal aplica su efecto normalmente.</li>
+                        <li>Si juegas un comodín solo: descartas tu mano, el comodín se consume (sale de la partida) y robas hasta completar tu mano máxima desde la taberna.</li>
+                    </ul>
+
+                    <p><strong>Mascotas (A):</strong></p>
+                    <ul>
+                        <li>Los Ases se consideran mascotas y siempre pueden jugarse junto con otra carta de tu mano en la misma jugada.</li>
+                        <li>Los valores de las cartas se suman y se usan como valor único para ejecutar los efectos de los palos involucrados.</li>
+                        <li>Si ambas cartas tienen el mismo palo, el efecto de ese palo sólo se aplica una vez.</li>
+                        <li>Si también se añade un comodín a la jugada, el comodín anula inmunidades del enemigo como de costumbre.</li>
+                    </ul>
+
+                    <p><strong>Combos:</strong></p>
+                    <ul>
+                        <li>Se pueden jugar varias cartas a la vez si su valor es el mismo y la suma no supera 10.</li>
+                        <li>Los valores de las cartas se suman y se usan como valor único para ejecutar los efectos de los palos involucrados.</li>
+                        <li>Si también se añade un comodín a la jugada, el comodín anula inmunidades del enemigo como de costumbre.</li>
+                    </ul>
+
+                    <p><strong>Precisión:</strong></p>
+                    <ul>
+                        <li>Si se derrota a un enemigo con un ataque igual a su vida actual el enemigo en lugar de ir al mazo de descartes va a la parte superior del mazo de taberna.</li>                        
+                    </ul>
+
+                </div>            
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
