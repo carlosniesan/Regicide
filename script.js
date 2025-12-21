@@ -932,7 +932,7 @@ function renderCard(card, container, clickable = false, showStats = false) {
         const statsDiv = document.createElement('div');
         statsDiv.className = 'card-stats-large';
         statsDiv.innerHTML = `
-            <span class="card-stat-life">❤️ ${card.health}/${card.maxHealth}</span>
+            <span class="card-stat-life">💚 ${card.health}/${card.maxHealth}</span>
             <span class="card-stat-attack">⚔️ ${card.attack}</span>
         `;
         cardElement.appendChild(statsDiv);

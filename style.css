@@ -865,9 +865,6 @@ header h1 {
 
 #info-modal .modal-content .btn { margin-top: 12px; float: right; }
 
-/* Improve close button visibility */
-#close-info, #close-discard { }
-
 /* Controls top (info / theme / volume) */
 .controls-top {
     display:flex;
