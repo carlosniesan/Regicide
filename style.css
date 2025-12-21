@@ -1079,3 +1079,151 @@ header h1 {
     background: linear-gradient(135deg,#f97373,#fb7185);
     color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700;
 }
+
+/* Responsive improvements: tablet and mobile specific tweaks */
+@media (max-width: 1024px) {
+    .container { width: 95%; max-width: 900px; }
+    header h1 { font-size: 2.4em; }
+    .deck-pile { width: 70px; height: 100px; }
+    .card { width: 66px; height: 100px; }
+    .current-enemy .card { width: 130px; height: 170px; }
+    .hand-area { min-width: 220px; }
+    .modal-content { max-width: 90%; }
+
+    /* Tablet: show hand as grid of 4 columns (so up to 2 rows for 8 cards) */
+    .hand-area .card-area {
+        display: grid;
+        grid-template-columns: repeat(4, 66px);
+        gap: 10px;
+        justify-content: center;
+        padding: 8px 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    body { align-items: flex-start; padding-top: 12px; }
+    .container { width: 98%; max-width: 720px; margin: 12px auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; }
+    header h1 { font-size: 1.6em; text-align: left; }
+    .controls-top { position: absolute; right: 10px; top: 8px; gap: 8px; }
+    .enemy-content, .player-content { flex-direction: column; align-items: stretch; }
+
+    /* Compact enemy zone: place discard, enemy and castle in one row to save vertical space */
+    .enemy-zone { padding: 12px; }
+    .enemy-zone h2 { font-size: 1.4em; margin-bottom: 12px; }
+
+    .enemy-content {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas: "discard enemy castle";
+        gap: 8px 12px;
+        align-items: center;
+        justify-items: stretch;
+    }
+
+    .discard-pile-area { grid-area: discard; justify-self: start; text-align: left; }
+    .castle-deck { grid-area: castle; justify-self: end; text-align: right; }
+    .current-enemy { grid-area: enemy; justify-self: center; width: auto; display:flex; justify-content:center; }
+
+    /* Reduce enemy card size to keep the area compact */
+    .current-enemy .card, .card.enemy-card { width: 110px; height: 150px; }
+    .current-enemy .card .card-big-value, .card.enemy-card .card-big-value { font-size: 2.6em; margin-top: -20px; }
+    .current-enemy .card .card-big-suit, .card.enemy-card .card-big-suit { font-size: 2.6em; }
+
+    /* Player area: jokers column left (vertical), main hand center, tavern top-right, controls bottom-right */
+    .player-content {
+        display: grid;
+        /* Fixed column for jokers, flexible center for hand, fixed column for tavern/controls */
+        grid-template-columns: 72px minmax(200px, 1fr) 72px;
+        grid-template-rows: auto 1fr;
+        grid-template-areas: "jokers hand tavern" "jokers hand controls";
+        gap: 12px 12px;
+        align-items: start;
+        padding: 0;
+    }
+
+    .jokers-area { grid-area: jokers; justify-self: start; display:flex; flex-direction:column; align-items:center; gap:8px; width:72px; margin:6px 0; z-index: 3; padding-left:6px; box-sizing: border-box;}
+    .jokers-area .card-area { display:flex; flex-direction:column; gap:8px; align-items:center; padding:6px; }
+    .jokers-area h3 { margin-bottom: 6px; }
+
+    .tavern-deck { grid-area: tavern; justify-self: end; width:72px; box-sizing: border-box; }
+    .hand-area { grid-area: hand; justify-self: center; width: 100%; display:flex; justify-content:center; }
+    .hand-controls { grid-area: controls; justify-self: end; display:flex; flex-direction:column; gap:12px; align-items:center; align-self:center; }
+    .deck-pile { width: 60px; height: 88px; }
+    .card { width: 54px; height: 80px; font-size: 0.85em; padding: 2px; }
+    .current-enemy .card { width: 120px; height: 160px; }
+    .hand-area { min-width: 150px; }
+    .icon-btn { width: 42px; height: 42px; }
+    .btn { padding: 10px 16px; font-size: 1em; min-width: 0; }
+    #play-card, .btn-play { min-width: 110px; padding: 8px 12px; }
+    .message-area { padding: 10px 12px; }
+    .message-area p { font-size: 1.05em; }
+    .modal-content { width: 94%; padding: 12px; }
+    .modal-wide { max-width: 94%; }
+    .suit-grid { grid-template-columns: repeat(1, 1fr); }
+    #info-modal .info-body { max-height: 55vh; }
+
+    /* Make Joker label readable: reduce the big-value on joker cards */
+    .card.joker .card-big-value {
+        font-size: 1.0em;
+        line-height: 1;
+        white-space: normal;
+        letter-spacing: 0.01em;
+    }
+    /* Slightly reduce suit size so label and suit don't overlap on very small jokers */
+    .card.joker .card-big-suit {
+        font-size: 3.2em;
+        line-height: 0.9;
+    }
+}
+
+
+
+/* Jokers button: allow two-line label and compact size on mobile */
+@media (max-width: 600px) {
+    #play-joker-btn {
+        width: 72px;
+        padding: 6px 8px;
+        font-size: 0.95em;
+        white-space: normal;
+        word-break: break-word;
+        text-align: center;
+        line-height: 1.1;
+        border-radius: 10px;
+    }
+
+    .jokers-area .card { width: 48px; height: 72px; }
+}
+
+/* Mobile: make the card-area show up to 4 columns so hand becomes 2 rows of 4 */
+@media (max-width: 600px) {
+    .hand-area .card-area {
+        display: grid;
+        grid-template-columns: repeat(4, 54px);
+        gap: 10px;
+        justify-content: center;
+        padding: 8px 6px 8px 6px;
+        max-width: calc(100% - 160px); /* leave room for jokers column and tavern/controls */
+        margin: 0 auto;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    /* Disable absolute positioning from desktop rules so controls sit to the right of the hand */
+    .hand-controls { position: static; min-height: auto; padding-left: 8px; margin-right: 8px; display:flex; flex-direction:column; gap:10px; align-items:center; min-width:110px; }
+    .hand-controls .player-stats { position: static; left: auto; top: auto; transform: none; }
+    .hand-controls #play-card { position: static; left: auto; top: auto; transform: none; margin: 0; }
+    .hand-controls #play-card, .hand-controls .btn-play { min-width: 110px; }
+
+    /* Compact player zone padding to reduce vertical size */
+    .player-zone { padding: 12px; }
+    .player-zone h2 { font-size: 1.4em; margin-bottom: 10px; }
+}
+
+/* Improve touch targets and spacing for smaller devices */
+.icon-btn, .btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.icon-btn { padding: 8px; }
+.btn { border-radius: 12px; }
+
+/* Small accessibility tweak: increase focus outline visibility */
+:focus { outline: 3px solid rgba(255,255,255,0.12); outline-offset: 2px; }
